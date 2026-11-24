@@ -1,0 +1,6 @@
+/build/
+/results/
+/web/dist/
+/web/node_modules/
+*.og
+.DS_Store
