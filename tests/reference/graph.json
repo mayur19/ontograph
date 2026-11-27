@@ -1,0 +1,33 @@
+{
+  "comment": "Hand-built graph for the reference fixtures. Every expected result in cases.json was worked out by hand from this file; see tests/reference/README.md.",
+  "objects": [
+    {"id": 1, "type": "Region", "props": {"code": "N", "name": "north"}},
+    {"id": 2, "type": "Region", "props": {"code": "S", "name": "south"}},
+    {"id": 10, "type": "Customer", "props": {"name": "c10", "segment": "retail", "credit_limit": 500}},
+    {"id": 11, "type": "Customer", "props": {"name": "c11", "segment": "partner"}},
+    {"id": 12, "type": "Customer", "props": {"name": "c12", "segment": "retail", "credit_limit": 1000}},
+    {"id": 20, "type": "Order", "props": {"status": "open", "amount_cents": 1000, "priority": 1}},
+    {"id": 21, "type": "Order", "props": {"status": "paid", "amount_cents": 2500, "priority": 2}},
+    {"id": 22, "type": "Order", "props": {"status": "paid", "priority": 3}},
+    {"id": 23, "type": "Order", "props": {"status": "cancelled", "amount_cents": 700, "priority": 1}},
+    {"id": 24, "type": "Order", "props": {"status": "open", "amount_cents": 300, "priority": 2}},
+    {"id": 30, "type": "Employee", "props": {"name": "e30", "title": "lead", "salary": 9000}},
+    {"id": 31, "type": "Employee", "props": {"name": "e31", "title": "clerk", "salary": 5000}},
+    {"id": 32, "type": "Employee", "props": {"name": "e32", "title": "clerk"}},
+    {"id": 40, "type": "Product", "props": {"sku": "P40", "category": "tools", "price_cents": 200}},
+    {"id": 41, "type": "Product", "props": {"sku": "P41", "category": "toys", "price_cents": 150}},
+    {"id": 50, "type": "OrderLine", "props": {"qty": 2}},
+    {"id": 51, "type": "OrderLine", "props": {"qty": 1}},
+    {"id": 52, "type": "OrderLine", "props": {"qty": 5}},
+    {"id": 53, "type": "OrderLine", "props": {"qty": 3}}
+  ],
+  "links": [
+    [10, "located_in", 1], [11, "located_in", 1], [12, "located_in", 2],
+    [20, "placed_by", 10], [21, "placed_by", 10], [22, "placed_by", 11], [23, "placed_by", 12], [24, "placed_by", 12],
+    [31, "reports_to", 30], [32, "reports_to", 31],
+    [20, "handled_by", 31], [21, "handled_by", 31], [22, "handled_by", 32], [23, "handled_by", 32], [24, "handled_by", 30],
+    [50, "part_of", 20], [51, "part_of", 20], [52, "part_of", 21], [53, "part_of", 23],
+    [50, "of_product", 40], [51, "of_product", 41], [52, "of_product", 40], [53, "of_product", 41],
+    [10, "viewed", 40], [10, "viewed", 41], [11, "viewed", 40], [12, "viewed", 40]
+  ]
+}
